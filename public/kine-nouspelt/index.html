@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiné Nouspelt · Kinésithérapie & Ostéopathie à Nospelt</title>
+<meta name="description" content="Cabinet de kinésithérapie et d’ostéopathie à Nospelt (Kehlen) : rééducation, drainage lymphatique, kiné respiratoire, rééducation périnéale. Visites à domicile, parking gratuit.">
+<meta name="theme-color" content="#16305A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316305A'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='900' text-anchor='middle' fill='%23F7EDE2'%3EK%3C/text%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Physiotherapy",
+  "name": "Kiné Nouspelt",
+  "telephone": "+35226302389",
+  "email": "info@kinenouspelt.lu",
+  "address": { "@type": "PostalAddress", "streetAddress": "4A, Grand-Rue", "postalCode": "L-8391", "addressLocality": "Nospelt", "addressCountry": "LU" },
+  "geo": { "@type": "GeoCoordinates", "latitude": 49.673797, "longitude": 6.008509 },
+  "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "19:00" }]
+}
+</script>
+
+<style>
+  :root {
+    --navy: #16305A;
+    --navy-deep: #0F2344;
+    --red: #A63537;
+    --red-deep: #8C2A2C;
+    --cream: #F7EDE2;
+    --paper: #FFF8F0;
+    --text: #1B2B47;
+    --muted: #5B6880;
+    --line: rgba(22, 48, 90, .16);
+    --font: "Fredoka", ui-rounded, "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --wrap: 1200px;
+    --gutter: clamp(20px, 4vw, 48px);
+    --section: clamp(72px, 9vw, 128px);
+    --r: 22px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--text); font: 400 18px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img, svg { display: block; max-width: 100%; }
+  [hidden] { display: none !important; }
+  a { color: inherit; }
+  p { margin: 0; }
+  h1, h2, h3 { margin: 0; font-weight: 700; text-transform: uppercase; line-height: .98; letter-spacing: -.01em; color: var(--navy); }
+  h2 { font-size: clamp(2.2rem, 5.2vw, 4rem); }
+  h2 em, h1 em { font-style: italic; color: var(--red); }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
+  .section { padding-block: var(--section); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: .8rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--red); }
+  .eyebrow::before { content: ""; width: 34px; height: 2px; background: currentColor; }
+  .head { display: grid; gap: 18px; margin-bottom: clamp(36px, 5vw, 60px); }
+  .lead { color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.25rem); max-width: 54ch; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 14px; padding: 8px 8px 8px 28px; min-height: 60px; border-radius: 999px; border: 0;
+    background: var(--red); color: var(--cream); font: 700 .95rem/1 var(--font); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; cursor: pointer; white-space: nowrap;
+    box-shadow: 0 12px 28px -10px rgba(166, 53, 55, .55); transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s;
+  }
+  .btn i { width: 44px; height: 44px; border-radius: 50%; background: var(--cream); color: var(--red); display: grid; place-items: center; flex: none; transition: transform .3s var(--ease); }
+  .btn i svg { width: 20px; height: 20px; }
+  .btn:hover { transform: translateY(-3px); background: var(--red-deep); box-shadow: 0 18px 32px -12px rgba(166, 53, 55, .7); }
+  .btn:hover i { transform: translateX(3px) rotate(-8deg); }
+  .btn:active { transform: translateY(0); }
+  .btn--navy { background: var(--navy); box-shadow: 0 12px 28px -12px rgba(22, 48, 90, .7); }
+  .btn--navy i { color: var(--navy); }
+  .btn--navy:hover { background: var(--navy-deep); box-shadow: 0 18px 32px -14px rgba(22, 48, 90, .85); }
+  .btn--plain { padding: 0 26px; min-height: 60px; background: transparent; color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); }
+  .btn--plain:hover { background: var(--navy); color: var(--cream); box-shadow: inset 0 0 0 2px var(--navy); }
+  .btn--sm { min-height: 48px; padding: 5px 5px 5px 20px; font-size: .82rem; }
+  .btn--sm i { width: 38px; height: 38px; }
+  .btn--light { background: var(--cream); color: var(--navy); box-shadow: none; }
+  .btn--light i { background: var(--navy); color: var(--cream); }
+  .btn--light:hover { background: #fff; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .5); }
+
+  /* Header */
+  .header { position: sticky; top: 0; z-index: 50; background: var(--navy); color: var(--cream); }
+  .header__in { display: flex; align-items: center; gap: 28px; min-height: 78px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 1.15rem; line-height: 1; }
+  .brand b { width: 46px; height: 46px; border-radius: 12px; background: var(--cream); color: var(--navy); display: grid; place-items: center; font-size: 1.6rem; box-shadow: 0 0 0 2px var(--red); }
+  .brand small { display: block; font-size: .62rem; font-weight: 500; letter-spacing: .22em; opacity: .7; margin-top: 4px; }
+  .nav { display: flex; align-items: center; gap: 26px; margin-left: auto; }
+  .nav a.link { font-size: .82rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; opacity: .8; padding-block: 8px; position: relative; transition: opacity .2s; }
+  .nav a.link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  .nav a.link:hover { opacity: 1; }
+  .nav a.link:hover::after { transform: scaleX(1); }
+  .lang { display: inline-flex; background: rgba(247, 237, 226, .12); border-radius: 999px; padding: 4px; }
+  .lang button { all: unset; cursor: pointer; font: 700 .72rem/1 var(--font); letter-spacing: .12em; padding: 8px 11px; border-radius: 999px; opacity: .7; transition: background .2s, color .2s, opacity .2s; }
+  .lang button:hover { opacity: 1; }
+  .lang button[aria-pressed="true"] { background: var(--cream); color: var(--navy); opacity: 1; }
+  .lang button:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+  .burger { all: unset; display: none; cursor: pointer; width: 46px; height: 46px; place-items: center; margin-left: auto; }
+  .burger span i { display: block; width: 24px; height: 3px; border-radius: 2px; background: currentColor; margin: 5px auto; transition: transform .3s var(--ease); }
+
+  /* Hero */
+  .hero { position: relative; padding-block: clamp(48px, 7vw, 92px) 0; overflow: hidden; }
+  .hero::before { content: "K"; position: absolute; right: 32%; top: -6%; font-weight: 700; font-size: clamp(22rem, 46vw, 44rem); line-height: 1; color: var(--navy); opacity: .045; pointer-events: none; }
+  .hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .hero h1 { font-size: clamp(3.6rem, 10.5vw, 8.4rem); margin-top: 22px; }
+  .hero h1 span { display: block; }
+  .strike { position: relative; width: fit-content; color: rgba(22, 48, 90, .38); }
+  .strike::after { content: ""; position: absolute; left: -4%; right: -4%; top: 47%; height: .09em; background: var(--red); border-radius: 99px; transform: rotate(-3deg); transform-origin: left; animation: draw .7s .5s var(--ease) both; }
+  @keyframes draw { from { transform: rotate(-3deg) scaleX(0); } }
+  .hero__sub { margin-top: 26px; font-size: clamp(1.1rem, 1.7vw, 1.35rem); color: var(--muted); max-width: 40ch; }
+  .hero__cta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .status { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; font-size: .95rem; font-weight: 500; color: var(--navy); }
+  .status i { width: 10px; height: 10px; border-radius: 50%; background: #9AA3B2; }
+  .status.is-open i { background: #2FA866; box-shadow: 0 0 0 5px rgba(47, 168, 102, .18); }
+
+  .hero__art { position: relative; justify-self: end; width: min(100%, 540px); }
+  .frame { border-radius: 32px; overflow: hidden; aspect-ratio: 4 / 4.4; background: var(--navy); transform: rotate(2.5deg); box-shadow: 0 34px 60px -30px rgba(15, 35, 68, .7), 0 0 0 8px var(--paper); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .stamp { position: absolute; right: -4%; top: -7%; width: clamp(120px, 14vw, 168px); aspect-ratio: 1; border-radius: 50%; background: var(--navy); color: var(--cream); display: grid; place-items: center; box-shadow: 0 16px 30px -14px rgba(15, 35, 68, .8); }
+  .stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 26s linear infinite; }
+  .stamp text { font: 600 11.5px var(--font); letter-spacing: 3.4px; fill: currentColor; text-transform: uppercase; }
+  .stamp div { text-align: center; line-height: 1; font-weight: 700; }
+  .stamp div b { display: block; font-size: clamp(2rem, 3.4vw, 2.9rem); }
+  .stamp div small { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .usp { position: relative; margin-top: clamp(48px, 6vw, 84px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px; padding-block: 26px; list-style: none; padding-inline: 0; }
+  .usp li { display: flex; gap: 12px; align-items: baseline; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .95rem; color: var(--navy); }
+  .usp b { color: var(--red); font-size: .85rem; letter-spacing: .14em; }
+
+  .band { background: var(--navy); color: var(--cream); overflow: hidden; padding-block: 16px; border-bottom: 14px solid var(--red); }
+  .band div { display: flex; width: max-content; animation: slide 40s linear infinite; }
+  .band span { font-weight: 700; font-size: clamp(1.4rem, 2.4vw, 2rem); letter-spacing: .14em; text-transform: uppercase; padding-right: 34px; white-space: nowrap; }
+  .band span:nth-child(even) { color: #E8A9A2; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* Services */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--paper); border-radius: var(--r); padding: 30px 28px; border: 2px solid transparent; display: flex; flex-direction: column; gap: 14px; transition: transform .3s var(--ease), border-color .2s, box-shadow .3s var(--ease); }
+  .card:hover { transform: translateY(-6px); border-color: var(--navy); box-shadow: 0 24px 40px -28px rgba(15, 35, 68, .7); }
+  .card__n { font-weight: 700; color: var(--red); letter-spacing: .16em; font-size: .85rem; }
+  .card h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.05; }
+  .card p { color: var(--muted); font-size: 1rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .chips li { font-size: .82rem; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: rgba(22, 48, 90, .08); color: var(--navy); }
+  .card--big { grid-column: 1 / -1; background: var(--navy); }
+  .card--two { grid-column: span 2; }
+  .card--big h3, .card--big .card__n { color: var(--cream); }
+  .card--big .card__n { color: #E8A9A2; }
+  .card--big p { color: rgba(247, 237, 226, .78); }
+  .card--big .chips li { background: rgba(247, 237, 226, .12); color: var(--cream); }
+  .card--big:hover { border-color: var(--red); }
+
+  /* Team */
+  .team { background: var(--paper); border-block: 1px solid var(--line); }
+  .people { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .person { text-align: center; padding: 26px 14px; border-radius: var(--r); background: var(--cream); transition: transform .3s var(--ease), background .2s; }
+  .person:hover { transform: translateY(-5px) rotate(-1deg); background: #F2E3D3; }
+  .person i { width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%; background: var(--navy); color: var(--cream); display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 1.7rem; letter-spacing: .04em; }
+  .person.is-osteo i { background: var(--red); }
+  .person b { display: block; font-weight: 700; font-size: 1.12rem; line-height: 1.15; color: var(--navy); }
+  .person span { display: block; margin-top: 6px; font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 17vw, 230px); gap: 14px; }
+  .shot { margin: 0; border-radius: var(--r); overflow: hidden; background: #E6D8C8; position: relative; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+  .shot:hover img { transform: scale(1.06); }
+  .shot--w { grid-column: span 2; }
+  .shot--t { grid-row: span 2; }
+  .shot.empty img { display: none; }
+
+  /* Info */
+  .info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .note { border-top: 4px solid var(--navy); padding-top: 22px; }
+  .note h3 { font-size: 1.35rem; margin-bottom: 10px; }
+  .note p { color: var(--muted); }
+  .pay { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .pay span { font-size: .8rem; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--line); color: var(--navy); }
+
+  /* Contact */
+  .contact { background: var(--paper); border-top: 1px solid var(--line); }
+  .contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 72px); align-items: stretch; }
+  .hours { width: 100%; border-collapse: collapse; }
+  .hours th, .hours td { text-align: left; padding: 13px 0; border-bottom: 1px solid var(--line); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .hours th { font-weight: 600; width: 46%; color: var(--navy); }
+  .hours td { color: var(--muted); }
+  .hours tr.today th, .hours tr.today td { color: var(--red); font-weight: 700; }
+  .big-links { margin-top: 30px; display: grid; gap: 4px; }
+  .big-links a { font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--navy); text-decoration: none; width: fit-content; line-height: 1.2; background: linear-gradient(var(--red), var(--red)) 0 100% / 0 3px no-repeat; transition: background-size .35s var(--ease); overflow-wrap: anywhere; }
+  .big-links a:hover { background-size: 100% 3px; }
+  .big-links address { font-style: normal; color: var(--muted); margin-top: 10px; }
+  .map { position: relative; border-radius: var(--r); overflow: hidden; min-height: 440px; background: #DDD3C6; }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* CTA + footer */
+  .cta { background: var(--red); color: var(--cream); text-align: center; position: relative; overflow: hidden; }
+  .cta h2 { color: var(--cream); font-size: clamp(2.6rem, 8vw, 6.2rem); }
+  .cta h2 em { color: var(--navy-deep); }
+  .cta p { margin: 20px auto 0; max-width: 40ch; opacity: .9; font-size: 1.15rem; }
+  .cta .hero__cta { justify-content: center; }
+  .footer { background: var(--navy-deep); color: rgba(247, 237, 226, .7); font-size: .9rem; padding-block: 30px calc(30px + env(safe-area-inset-bottom)); }
+  .footer__in { display: flex; flex-wrap: wrap; gap: 12px 30px; justify-content: space-between; }
+  .footer a { text-decoration: none; }
+  .footer a:hover { color: #fff; }
+  .footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+  .dock { display: none; }
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1000px) {
+    .burger { display: grid; }
+    .nav { position: fixed; inset: 78px 0 0 0; background: var(--navy); flex-direction: column; justify-content: center; gap: 28px; margin: 0; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+    .nav a.link { font-size: 1.5rem; font-weight: 700; letter-spacing: .08em; opacity: 1; }
+    .nav-open .nav { opacity: 1; visibility: visible; }
+    .nav-open { overflow: hidden; }
+    .nav-open .burger span i:first-child { transform: translateY(4px) rotate(45deg); }
+    .nav-open .burger span i:last-child { transform: translateY(-4px) rotate(-45deg); }
+    .hero__grid, .contact__grid { grid-template-columns: 1fr; }
+    .hero__art { justify-self: center; width: min(84vw, 440px); margin-top: 26px; }
+    .usp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card--two { grid-column: auto; }
+    .card--last { grid-column: 1 / -1; }
+    .people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 38vw; }
+    .info { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 17px; padding-bottom: 80px; }
+    .grid { grid-template-columns: 1fr; }
+    .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero__cta .btn { width: 100%; justify-content: space-between; }
+    .hero__cta .btn--plain { justify-content: center; }
+    .usp { grid-template-columns: 1fr; }
+    .map { min-height: 320px; }
+    .dock { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; inset: auto 0 0 0; z-index: 40; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 248, 240, .95); backdrop-filter: blur(10px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .35s var(--ease); }
+    .dock.show { transform: none; }
+    .dock .btn { justify-content: center; padding: 0 12px; min-height: 54px; font-size: .85rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="#top" aria-label="Kiné Nouspelt"><b>K</b><span>Kiné Nouspelt<small data-de="Kinesitherapie · Osteopathie">Kinésithérapie · Ostéopathie</small></span></a>
+    <nav class="nav" id="nav">
+      <a class="link" href="#soins" data-de="Leistungen">Nos soins</a>
+      <a class="link" href="#equipe" data-de="Team">L’équipe</a>
+      <a class="link" href="#cabinet" data-de="Praxis">Le cabinet</a>
+      <a class="link" href="#contact" data-de="Kontakt">Contact</a>
+      <div class="lang" role="group" aria-label="Langue / Sprache">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      </div>
+      <a class="btn btn--sm" href="tel:+35226302389"><span data-de="Termin">Rendez-vous</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span><i></i><i></i></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <span class="eyebrow" data-de="Praxis für Kinesitherapie &amp; Osteopathie · Nospelt">Cabinet de kinésithérapie &amp; d’ostéopathie · Nospelt</span>
+      <h1>
+        <span data-de="Bewegen">Bougez</span>
+        <span class="strike" data-de="weniger">moins</span>
+        <span><em data-de="besser.">mieux.</em></span>
+      </h1>
+      <p class="hero__sub" data-de="Fünf Therapeuten unter einem Dach: von der Reha nach der OP über Lymphdrainage bis zur Osteopathie für Erwachsene und Kinder.">Cinq thérapeutes sous un même toit : de la rééducation post-opératoire au drainage lymphatique, jusqu’à l’ostéopathie pour adultes et enfants.</p>
+      <div class="hero__cta">
+        <a class="btn" href="tel:+35226302389"><span data-de="Termin vereinbaren">Prendre rendez-vous</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <a class="btn btn--plain" href="#soins" data-de="Unsere Leistungen">Voir nos soins</a>
+      </div>
+      <div class="status" id="status"><i></i><span id="status-text">Lun – Ven · 08:00 – 19:00</span></div>
+    </div>
+    <div class="hero__art">
+      <div class="frame"><img src="https://wallux.com/entp-folder/7075/ipac.jpg" alt="Accueil du cabinet Kiné Nouspelt" onerror="this.style.display='none'"></div>
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 160 160"><defs><path id="circ" d="M80 80m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0"/></defs><text><textPath href="#circ">Kiné • Ostéo • Rééducation • Nospelt • </textPath></text></svg>
+        <div><b>5</b><small data-de="Therapeuten">thérapeutes</small></div>
+      </div>
+    </div>
+  </div>
+  <ul class="wrap usp">
+    <li><b>01</b><span data-de="Hausbesuche.">Visites à domicile.</span></li>
+    <li><b>02</b><span data-de="Gratis Parkplatz.">Parking gratuit.</span></li>
+    <li><b>03</b><span data-de="Barrierefrei.">Accès mobilité réduite.</span></li>
+    <li><b>04</b><span data-de="Mo–Fr, 8–19 Uhr.">Lun–ven, 8h–19h.</span></li>
+  </ul>
+</section>
+
+<div class="band" aria-hidden="true"><div>
+  <span>#Kinésithérapie</span><span>#Ostéopathie</span><span>#Rééducation</span><span>#DrainageLymphatique</span><span>#Nospelt</span><span>#Kinésithérapie</span><span>#Ostéopathie</span><span>#Rééducation</span><span>#DrainageLymphatique</span><span>#Nospelt</span>
+  <span>#Kinésithérapie</span><span>#Ostéopathie</span><span>#Rééducation</span><span>#DrainageLymphatique</span><span>#Nospelt</span><span>#Kinésithérapie</span><span>#Ostéopathie</span><span>#Rééducation</span><span>#DrainageLymphatique</span><span>#Nospelt</span>
+</div></div>
+
+<section class="section" id="soins">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-de="Unsere Leistungen">Nos soins</span>
+      <h2 data-de="Ihr Körper, <em>unser Fach.</em>">Votre corps, <em>notre métier.</em></h2>
+      <p class="lead" data-de="Alle Behandlungen an einem Ort in Nospelt – nah an Kehlen, Mamer, Capellen, Strassen und Steinfort.">Tous les soins au même endroit, à Nospelt – proche de Kehlen, Mamer, Capellen, Strassen et Steinfort.</p>
+    </div>
+    <div class="grid">
+      <article class="card card--big reveal">
+        <span class="card__n">01</span>
+        <h3 data-de="Funktionelle Rehabilitation">Rééducation fonctionnelle</h3>
+        <p data-de="Orthopädisch und neurologisch – auch nach einer Operation.">Orthopédique et neurologique – y compris après une opération.</p>
+        <ul class="chips">
+          <li data-de="Reha nach OP">Rééducation post-opératoire</li><li data-de="Manuelle Therapie">Thérapie manuelle</li><li data-de="Übungen &amp; Stretching">Exercices &amp; stretching</li><li data-de="Skoliose (Schroth-Therapie)">Scoliose (thérapie de Schroth)</li><li data-de="Triggerpunkte (Dry Needling)">Trigger point (dry needling)</li><li data-de="Manuelle Massage">Massage manuel</li><li data-de="Stoßwellen">Ondes de choc</li><li data-de="Elektrotherapie">Électrothérapie</li><li data-de="Ultraschall">Ultra-sons</li><li data-de="Rückenschule">École du dos</li><li data-de="Propriozeptives Training">Rééducation proprioceptive</li><li data-de="Kiefergelenk (CMD)">Articulation temporo-mandibulaire (ATM)</li><li>KinésioTaping</li>
+        </ul>
+      </article>
+      <article class="card reveal">
+        <span class="card__n">02</span>
+        <h3 data-de="Osteopathie">Ostéopathie</h3>
+        <p data-de="Für Erwachsene und Kinder, bei unserer Osteopathin im Haus.">Pour adultes et enfants, avec notre ostéopathe au cabinet.</p>
+        <ul class="chips"><li data-de="Erwachsene">Adulte</li><li data-de="Kinder">Pédiatrique</li></ul>
+      </article>
+      <article class="card reveal">
+        <span class="card__n">03</span>
+        <h3 data-de="Lymphdrainage">Drainage lymphatique</h3>
+        <p data-de="Manuell oder mit Pressotherapie (Lymphastim).">Manuel ou par pressothérapie (Lymphastim).</p>
+        <ul class="chips"><li data-de="Schwere Beine">Jambes lourdes</li><li data-de="Ödeme">Œdèmes</li><li data-de="Venenprobleme">Problèmes veineux</li><li data-de="Nachsorge nach Brustkrebs">Suivi après cancer du sein</li></ul>
+      </article>
+      <article class="card reveal">
+        <span class="card__n">04</span>
+        <h3 data-de="Atemtherapie">Kiné respiratoire</h3>
+        <p data-de="Für Kinder und Erwachsene.">Pour les enfants comme pour les adultes.</p>
+      </article>
+      <article class="card card--two reveal">
+        <span class="card__n">05</span>
+        <h3 data-de="Beckenboden &amp; Kontinenz">Périnée &amp; continence</h3>
+        <p data-de="Rückbildung nach der Geburt und Kontinenztraining für Frauen und Männer.">Rééducation périnéale postnatale et rééducation de la continence, femme et homme.</p>
+        <ul class="chips"><li data-de="Hypopressive Bauchgymnastik">Gymnastique hypopressive</li><li>Biofeedback</li><li data-de="Nach Prostata-OP">Après opération de la prostate</li></ul>
+      </article>
+      <article class="card card--last reveal">
+        <span class="card__n">06</span>
+        <h3 data-de="Geriatrie &amp; Hausbesuche">Gériatrie &amp; domicile</h3>
+        <p data-de="Geriatrische Rehabilitation – wenn nötig kommen wir zu Ihnen nach Hause.">Rééducation gériatrique – et si besoin, nous venons chez vous.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section team" id="equipe">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-de="Das Team">L’équipe</span>
+      <h2 data-de="Fünf Paar Hände. <em>Ein Team.</em>">Cinq paires de mains. <em>Une équipe.</em></h2>
+    </div>
+    <div class="people reveal">
+      <div class="person"><i>IB</i><b>Isabelle Biver</b><span data-de="Kinesitherapeutin">Kinésithérapeute</span></div>
+      <div class="person"><i>DS</i><b>David Schinasi</b><span data-de="Kinesitherapeut">Kinésithérapeute</span></div>
+      <div class="person"><i>MN</i><b>Monia Nijenhuis</b><span data-de="Kinesitherapeutin">Kinésithérapeute</span></div>
+      <div class="person"><i>AB</i><b>Anne Bouschet</b><span data-de="Kinesitherapeutin">Kinésithérapeute</span></div>
+      <div class="person is-osteo"><i>SD</i><b>Sylvia Dupuis</b><span data-de="Osteopathin">Ostéopathe</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cabinet">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-de="Die Praxis">Le cabinet</span>
+      <h2 data-de="Hell, ruhig, <em>gut ausgestattet.</em>">Lumineux, calme, <em>bien équipé.</em></h2>
+    </div>
+    <div class="gallery reveal">
+      <figure class="shot shot--w shot--t"><img loading="lazy" src="https://wallux.com/img-cl/7075-8335-608bf4d49d442.jpg" alt="L’accueil du cabinet" onerror="this.parentNode.classList.add('empty')"></figure>
+      <figure class="shot"><img loading="lazy" src="https://wallux.com/img-cl/7075-8335-608bf54958e11.jpg" alt="Entrée du cabinet" onerror="this.parentNode.classList.add('empty')"></figure>
+      <figure class="shot"><img loading="lazy" src="https://wallux.com/img-cl/7075-8335-608bf54e34eec.jpg" alt="Salle d’attente" onerror="this.parentNode.classList.add('empty')"></figure>
+      <figure class="shot"><img loading="lazy" src="https://wallux.com/img-cl/7075-8335-608bf549c836b.jpg" alt="Salle de rééducation" onerror="this.parentNode.classList.add('empty')"></figure>
+      <figure class="shot"><img loading="lazy" src="https://wallux.com/img-cl/7075-8335-608bf5433e9d7.jpg" alt="Salle de soins avec espalier" onerror="this.parentNode.classList.add('empty')"></figure>
+      <figure class="shot shot--w"><img loading="lazy" src="https://wallux.com/img-cl/7075-8335-608bf542b02e7.jpg" alt="Salle de soins" onerror="this.parentNode.classList.add('empty')"></figure>
+      <figure class="shot"><img loading="lazy" src="https://wallux.com/img-cl/7075-8335-608bf549ec3cb.jpg" alt="Salle de pressothérapie" onerror="this.parentNode.classList.add('empty')"></figure>
+      <figure class="shot"><img loading="lazy" src="https://wallux.com/img-cl/7075-8335-608bf5438e269.jpg" alt="Salle de soins" onerror="this.parentNode.classList.add('empty')"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap info">
+    <div class="note reveal">
+      <h3 data-de="Absagen">Annulation</h3>
+      <p data-de="Jede Sitzung, die nicht 24 Stunden vorher abgesagt wird, müssen wir berechnen – außer bei höherer Gewalt. Danke für Ihr Verständnis.">Toute séance non décommandée 24 h à l’avance devra être facturée, sauf cas de force majeure. Merci de votre compréhension.</p>
+    </div>
+    <div class="note reveal">
+      <h3 data-de="Hausbesuche">Visites à domicile</h3>
+      <p data-de="Sie können nicht in die Praxis kommen? Rufen Sie uns an, wir kommen zu Ihnen.">Vous ne pouvez pas vous déplacer ? Appelez-nous, nous venons chez vous.</p>
+    </div>
+    <div class="note reveal">
+      <h3 data-de="Zahlung">Paiement</h3>
+      <div class="pay"><span>Bancontact</span><span>Visa</span><span>Mastercard</span><span>V Pay</span><span data-de="Bar">Cash</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-de="Kontakt &amp; Öffnungszeiten">Contact &amp; horaires</span>
+      <h2 data-de="Hier finden <em>Sie uns.</em>">C’est ici qu’on <em>vous attend.</em></h2>
+    </div>
+    <div class="contact__grid">
+      <div class="reveal">
+        <table class="hours" id="hours"><tbody>
+          <tr data-day="1"><th data-de="Montag">Lundi</th><td>08:00 – 19:00</td></tr>
+          <tr data-day="2"><th data-de="Dienstag">Mardi</th><td>08:00 – 19:00</td></tr>
+          <tr data-day="3"><th data-de="Mittwoch">Mercredi</th><td>08:00 – 19:00</td></tr>
+          <tr data-day="4"><th data-de="Donnerstag">Jeudi</th><td>08:00 – 19:00</td></tr>
+          <tr data-day="5"><th data-de="Freitag">Vendredi</th><td>08:00 – 19:00</td></tr>
+          <tr data-day="6"><th data-de="Samstag">Samedi</th><td data-de="Geschlossen">Fermé</td></tr>
+          <tr data-day="0"><th data-de="Sonntag">Dimanche</th><td data-de="Geschlossen">Fermé</td></tr>
+        </tbody></table>
+        <div class="big-links">
+          <a href="tel:+35226302389">+352 26 30 23 89</a>
+          <a href="mailto:info@kinenouspelt.lu">info@kinenouspelt.lu</a>
+          <address>4A, Grand-Rue · L-8391 Nospelt (Kehlen)</address>
+        </div>
+        <div class="hero__cta">
+          <a class="btn btn--navy" href="https://www.google.com/maps/search/?api=1&query=49.673797,6.008509" target="_blank" rel="noopener"><span data-de="Route planen">Itinéraire</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        </div>
+      </div>
+      <div class="map reveal">
+        <iframe title="Kiné Nouspelt, 4A Grand-Rue, Nospelt" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=49.673797,6.008509&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta">
+  <div class="wrap reveal">
+    <h2 data-de="Also, wann <em>sehen wir uns?</em>">Alors, on se voit <em>quand ?</em></h2>
+    <p data-de="Ein Anruf genügt – wir finden den passenden Termin.">Un coup de fil suffit – on trouve le créneau qui vous convient.</p>
+    <div class="hero__cta">
+      <a class="btn btn--light" href="tel:+35226302389"><span>+352 26 30 23 89</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span>© <span id="year">2026</span> Kiné Nouspelt · 4A, Grand-Rue · L-8391 Nospelt</span>
+    <nav><a href="#soins" data-de="Leistungen">Nos soins</a><a href="#contact" data-de="Kontakt">Contact</a><a href="https://wallux.com/act/kine-nouspelt/mentions-legales" target="_blank" rel="noopener" data-de="Impressum">Mentions légales</a></nav>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn btn--plain" href="mailto:info@kinenouspelt.lu">E-mail</a>
+  <a class="btn" href="tel:+35226302389" data-de="Anrufen">Appeler</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var lang = 'fr';
+
+  function luxNow() {
+    try {
+      var p = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Luxembourg', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      return { day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), min: (parseInt(p.hour, 10) % 24) * 60 + parseInt(p.minute, 10) };
+    } catch (e) { var d = new Date(); return { day: d.getDay(), min: d.getHours() * 60 + d.getMinutes() }; }
+  }
+  function renderStatus() {
+    var n = luxNow(), weekday = n.day >= 1 && n.day <= 5, open = weekday && n.min >= 480 && n.min < 1140, t;
+    if (open) t = lang === 'fr' ? 'Ouvert · jusqu’à 19:00' : 'Jetzt geöffnet · bis 19:00 Uhr';
+    else if (weekday && n.min < 480) t = lang === 'fr' ? 'Fermé · ouvre à 08:00' : 'Geschlossen · öffnet um 08:00 Uhr';
+    else if (n.day >= 1 && n.day <= 4 || n.day === 0) t = lang === 'fr' ? 'Fermé · ouvre demain à 08:00' : 'Geschlossen · öffnet morgen um 08:00 Uhr';
+    else t = lang === 'fr' ? 'Fermé · ouvre lundi à 08:00' : 'Geschlossen · öffnet Montag um 08:00 Uhr';
+    $('#status').classList.toggle('is-open', open);
+    $('#status-text').textContent = t;
+    $$('#hours tr').forEach(function (tr) { tr.classList.toggle('today', Number(tr.getAttribute('data-day')) === n.day); });
+  }
+
+  /* French lives in the markup, German in data-de */
+  function setLang(l) {
+    lang = l; document.documentElement.lang = l;
+    $$('[data-de]').forEach(function (n) {
+      if (n.getAttribute('data-fr') == null) n.setAttribute('data-fr', n.innerHTML);
+      n.innerHTML = n.getAttribute(l === 'de' ? 'data-de' : 'data-fr');
+    });
+    $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+    document.title = l === 'de' ? 'Kiné Nouspelt · Kinesitherapie & Osteopathie in Nospelt' : 'Kiné Nouspelt · Kinésithérapie & Ostéopathie à Nospelt';
+    renderStatus();
+    try { localStorage.setItem('kn-lang', l); } catch (e) {}
+  }
+  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
+
+  var burger = $('.burger'), dock = $('#dock');
+  burger.addEventListener('click', function () { burger.setAttribute('aria-expanded', String(document.body.classList.toggle('nav-open'))); });
+  $$('.nav a').forEach(function (a) { a.addEventListener('click', function () { document.body.classList.remove('nav-open'); burger.setAttribute('aria-expanded', 'false'); }); });
+  function onScroll() { dock.classList.toggle('show', window.scrollY > 500); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.reveal').forEach(function (n) { io.observe(n); });
+  } else { $$('.reveal').forEach(function (n) { n.classList.add('in'); }); }
+
+  $('#year').textContent = new Date().getFullYear();
+  var saved = null; try { saved = localStorage.getItem('kn-lang'); } catch (e) {}
+  setLang(saved === 'de' || (!saved && /^de/i.test(navigator.language || '')) ? 'de' : 'fr');
+  setInterval(renderStatus, 60000);
+})();
+</script>
+</body>
+</html>
