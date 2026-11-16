@@ -273,6 +273,7 @@ h1{font-size:38px;font-weight:900} h2{font-size:20px;font-weight:800}
 .tchip{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--c) 18%,transparent);color:color-mix(in srgb,var(--c) 62%,var(--fg))}
 .bar-fill{background:var(--grad)}
 .ver{font-size:11px;opacity:.7}
+.up{color:var(--accent);font-weight:700}
 /* Home */
 .hero{background:var(--hero);color:var(--hero-fg);border-radius:28px;padding:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border:3px solid rgba(255,255,255,.14);border-radius:50%}
@@ -313,7 +314,7 @@ h1{font-size:38px;font-weight:900} h2{font-size:20px;font-weight:800}
     <nav class="nav" id="nav" aria-label="Sections"></nav>
     <div class="side-foot">
       <span class="sync" id="sync"><i></i><span>Connecting…</span></span>
-      <span id="clock"></span><span class="ver">Version 4</span>
+      <span id="clock"></span><span class="ver">Version 5</span>
       <button class="btn sm" data-a="lock" id="lock-btn">Lock</button>
     </div>
   </aside>
@@ -350,7 +351,7 @@ const STYLES=[
  {id:'launch',name:'Launch-trailer hype',steps:['Pick the track first and mark the beats','Cut every shot on a beat','Big kinetic text: three words per screen at most','Speed ramps into the strongest action shots','Black frames before the drop, logo or title at the end']}];
 const TZ='Europe/Luxembourg';
 const LS='touchline.data.v1', LSUI='touchline.ui.v1';
-const COLLS=['projects','videos','clips','templates','channels','notes'];
+const COLLS=['projects','videos','clips','templates','channels','notes','snapshots','meta'];
 const PW_SHA='92a8045980dbe416d33ef5171b3d188b6b139ad7283c7c747658dc6a13f5b7f9', PW_FNV=471896107, LSLOCK='touchline.unlocked';
 
 const TEMPLATES=[
@@ -434,7 +435,7 @@ const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.le
 function toast(msg){const r=$('#toast-root');r.innerHTML=`<div class="toast">${esc(msg)}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>r.innerHTML='',3200);}
 
 /* ---------- state + storage ---------- */
-const S={mode:'loading',db:null,dl:null,slow:false,data:{projects:{},videos:{},clips:{},templates:{},channels:{},notes:{}},route:'home',unlocked:false,
+const S={mode:'loading',db:null,dl:null,slow:false,data:{projects:{},videos:{},clips:{},templates:{},channels:{},notes:{},snapshots:{},meta:{}},route:'home',unlocked:false,
   ui:{pview:'board',f:{q:'',type:'',topic:'',lang:'',platform:'',label:''},af:{q:'',topic:'',platform:'',format:'',sort:'views'},cf:'',week:'',seg:'yt-long',rankAll:false}};
 try{Object.assign(S.ui,JSON.parse(localStorage.getItem(LSUI)||'{}'));}catch(e){}
 S.ui.week=''; S.ui.af={q:'',topic:'',platform:'',format:'',sort:'views',...S.ui.af}; S.ui.seg=S.ui.seg||'yt-long'; // always open on the current week
@@ -469,6 +470,18 @@ async function initStore(){
 }
 const isEmpty=()=>['projects','videos','clips'].every(c=>!all(c).length);
 function ageMonths(v){ if(v.publishedAt){const d=diffDays(v.publishedAt,v.capturedAt||todayLux());return d<0?null:d/30.4;} return parseAgeMonths(v.ageText); }
+const snaps=()=>all('snapshots').sort((a,b)=>a.id.localeCompare(b.id));
+const latestSnap=()=>{const x=snaps();return x[x.length-1]||null;};
+function baseSnap(days=7){ const x=snaps(); if(x.length<2) return null; const L=x[x.length-1], cut=addDays(L.id,-days); return x.find(k=>k.id>=cut&&k.id<L.id)||x[x.length-2]; }
+function vids(){ const L=latestSnap(); if(!L||!L.videos) return all('videos');
+  return all('videos').map(v=>{const e=L.videos[v.id]; if(!e) return v; const ed=v.edited||[], o={...v};
+    if(!ed.includes('views')&&e[0]!=null){o.views=e[0];o.capturedAt=L.id;o.source='Public channel data';} if(!ed.includes('likes')&&e[1]!=null) o.likes=e[1]; if(e[2]&&!ed.includes('ageText')) o.ageText=e[2]; return o;}); }
+function gain(id){ const L=latestSnap(), B=baseSnap(); if(!L||!B) return null; const a=(B.videos||{})[id], b=(L.videos||{})[id]; return a&&b&&a[0]!=null&&b[0]!=null?b[0]-a[0]:null; }
+function chanStats(c){ const L=latestSnap(), now=L&&L.channels&&L.channels[c.id]; if(!now) return {stats:c.stats||[],date:c.capturedAt,delta:null};
+  const B=baseSnap(), was=B&&B.channels&&B.channels[c.id], stats=Object.entries(now), k=stats[0]&&stats[0][0], num=x=>parseInt(String(x).replace(/[^\d]/g,''),10);
+  return {stats,date:L.id,delta:was&&k&&was[k]!=null?num(now[k])-num(was[k]):null,since:B&&B.id}; }
+const signed=n=>(n>0?'+':n<0?'−':'±')+nf(Math.abs(n));
+const refreshLine=()=>{const m=S.data.meta.refresh; return m&&m.lastRun?`Numbers refreshed ${fmtShort(m.lastRun)}${m.schedule?' · '+m.schedule:''}`:'';};
 const whenText=v=>v.publishedAt?fmtFull(v.publishedAt):(v.ageText||'');
 
 /* ---------- backup: export / import ---------- */
@@ -547,13 +560,15 @@ V.home={title:'',sub:'',tools(){return '';},
   const t=todayLux(), tasks=allTasks(), due=tasks.filter(k=>k.date===t&&!k.done), late=tasks.filter(k=>k.date<t&&!k.done), acts=buildActions().filter(a=>a.lane!=='check').slice(0,3);
   const film=all('projects').filter(p=>p.filmDate===t), pub=all('projects').filter(p=>p.publishDate===t), n=due.length+late.length;
   const line=film.length?`Shoot day: ${film[0].title}`:pub.length?`Posting today: ${pub[0].title}`:n?`${n} thing${n===1?'':'s'} to do today`:'Nothing due today. Pick your next shoot.';
-  const best=SEGS.map(([k,l,,f])=>{const v=all('videos').filter(f).filter(x=>x.views!=null).sort((a,b)=>b.views-a.views)[0];return v?`<div class="act"><span class="what">Top ${esc(l)}</span><b class="num">${nf(v.views)} views</b><button class="linkish" data-a="edit-video" data-id="${esc(v.id)}">${esc((v.label||v.title).slice(0,70))}</button></div>`:'';}).join('');
-  const tiles=['tiktok','youtube','instagram'].map(id=>S.data.channels[id]).filter(Boolean).map(c=>`<a class="tile ${esc(c.id)}" href="#analysis"><span>${esc(c.name)}</span><b class="num">${esc((c.stats&&c.stats[0]||[])[1]||'')}</b><small>${esc(((c.stats&&c.stats[0]||[])[0]||'').toLowerCase())} · ${c.capturedAt?fmtShort(c.capturedAt):''}</small></a>`).join('');
+  const best=SEGS.map(([k,l,,f])=>{const v=vids().filter(f).filter(x=>x.views!=null).sort((a,b)=>b.views-a.views)[0];return v?`<div class="act"><span class="what">Top ${esc(l)}</span><b class="num">${nf(v.views)} views</b><button class="linkish" data-a="edit-video" data-id="${esc(v.id)}">${esc((v.label||v.title).slice(0,70))}</button></div>`:'';}).join('');
+  const tiles=['tiktok','youtube','instagram'].map(id=>S.data.channels[id]).filter(Boolean).map(c=>{const cs=chanStats(c), f0=cs.stats[0]||[];return `<a class="tile ${esc(c.id)}" href="#analysis"><span>${esc(c.name)}</span><b class="num">${esc(f0[1]||'')}</b><small>${esc((f0[0]||'').toLowerCase())}${cs.delta!=null?` · ${signed(cs.delta)} since ${fmtShort(cs.since)}`:cs.date?' · '+fmtShort(cs.date):''}</small></a>`;}).join('');
+  const B=baseSnap(), grow=B?vids().map(v=>({v,g:gain(v.id)})).filter(x=>x.g>0).sort((a,b)=>b.g-a.g).slice(0,4):[];
   return `<div class="grid"><section class="hero"><div><p class="hello">Moien Miguel 👋 · ${fmt(t,{weekday:'long',day:'numeric',month:'long'})}</p><h2>${esc(line)}</h2></div>
-    <div class="tools"><button class="btn pri" data-a="new-project">+ New idea</button><button class="btn" data-a="go" data-r="calendar">Open calendar</button></div></section>
+    <div class="tools"><button class="btn pri" data-a="new-project">+ New idea</button><button class="btn" data-a="go" data-r="calendar">Open calendar</button></div>${refreshLine()?`<p class="hello" style="flex-basis:100%;font-weight:600;font-size:13px">${esc(refreshLine())}</p>`:''}</section>
    ${tiles?`<div class="grid c3">${tiles}</div>`:''}
    <div class="grid c2"><section class="panel today-panel"><h2>Today</h2>${n?`<div class="todos">${late.map(k=>todoHtml(k,true)).join('')}${due.map(k=>todoHtml(k,false)).join('')}</div>`:`<p class="meta">${tasks.length?'All clear for today.':'No plan yet. Open a project, set the dates and tap “Generate plan from dates”. Your steps show up here.'}</p>`}</section>
     <section class="panel"><h2>Next up</h2>${acts.map(a=>`<div class="act"><span class="what">${esc(a.what)}</span><button class="linkish" data-a="edit-project" data-id="${esc(a.p.id)}">${esc(a.p.title)}</button><div class="meta">${esc(a.reasons.slice(0,2).join(' · '))}</div></div>`).join('')||'<p class="meta">Add a project to get suggestions.</p>'}<div><button class="btn sm" data-a="go" data-r="actions">See all</button></div></section></div>
+   ${grow.length?`<section class="panel"><h2>Growing right now<small>views gained since ${fmtShort(B.id)}</small></h2><div class="best">${grow.map(({v,g})=>`<div class="act"><span class="what">${esc(v.platform)}${v.format&&v.format!=='Long video'?' · '+esc(v.format):''}</span><b class="num up">${signed(g)}</b><button class="linkish" data-a="edit-video" data-id="${esc(v.id)}">${esc((v.label||v.title).slice(0,70))}</button><div class="meta num">now ${nf(v.views)} views</div></div>`).join('')}</div></section>`:''}
    ${best?`<section class="panel"><h2>Your best so far</h2><div class="best">${best}</div></section>`:''}</div>`; }};
 V.pipeline={title:'Pipeline',sub:'From idea to posted. Drag a card, or tap its status.',
  tools(){const f=S.ui.f;return `<input type="search" id="pf-q" placeholder="Search projects" value="${esc(f.q)}" data-f="q" aria-label="Search projects">
@@ -588,18 +603,18 @@ V.archive={title:'Archive',sub:'Everything you have posted, with the numbers and
   <select id="af-platform" data-af="platform" aria-label="Platform">${opt(PLATFORMS,f.platform,'All platforms')}</select>
   <select id="af-format" data-af="format" aria-label="Format">${opt(FORMATS,f.format,'All formats')}</select>
   <select id="af-topic" data-af="topic" aria-label="Topic">${opt(TOPICS,f.topic,'All topics')}</select>
-  <select id="af-sort" data-af="sort" aria-label="Sort">${[['views','Most views'],['new','Newest first'],['name','Name']].map(([v,l])=>`<option value="${v}"${f.sort===v?' selected':''}>${l}</option>`).join('')}</select><span class="sp"></span>
+  <select id="af-sort" data-af="sort" aria-label="Sort">${[['views','Most views'],['grow','Fastest growing'],['new','Newest first'],['name','Name']].map(([v,l])=>`<option value="${v}"${f.sort===v?' selected':''}>${l}</option>`).join('')}</select><span class="sp"></span>
   <button class="btn pri" data-a="new-video">Add video</button>`;},
- body(){ const vs=all('videos'); if(!vs.length) return isEmpty()?starter():`<div class="empty">No published videos recorded yet.<button class="btn pri" data-a="new-video">Add video</button></div>`;
+ body(){ const vs=vids(), B=baseSnap(); if(!vs.length) return isEmpty()?starter():`<div class="empty">No published videos recorded yet.<button class="btn pri" data-a="new-video">Add video</button></div>`;
   const f=S.ui.af,q=f.q.trim().toLowerCase(), list=vs.filter(v=>(!q||[v.label,v.title,v.notes].join(' ').toLowerCase().includes(q))&&(!f.topic||v.topic===f.topic)&&(!f.platform||v.platform===f.platform)&&(!f.format||v.format===f.format));
   const age=v=>{const m=ageMonths(v);return m==null?1e9:m;};
-  list.sort(f.sort==='name'?(a,b)=>(a.label||a.title).localeCompare(b.label||b.title):f.sort==='new'?(a,b)=>age(a)-age(b):(a,b)=>(b.views??-1)-(a.views??-1));
+  list.sort(f.sort==='grow'?(a,b)=>(gain(b.id)??-1e9)-(gain(a.id)??-1e9):f.sort==='name'?(a,b)=>(a.label||a.title).localeCompare(b.label||b.title):f.sort==='new'?(a,b)=>age(a)-age(b):(a,b)=>(b.views??-1)-(a.views??-1));
   const withV=vs.filter(v=>v.views!=null).length, unv=vs.filter(v=>v.source==='Brief (unverified)').length, caps=[...new Set(vs.map(v=>v.capturedAt).filter(Boolean))].sort();
-  return `<div class="grid"><div class="note"><b>${vs.length} records, ${withV} with a view count.</b> ${caps.length?`Numbers were captured ${caps.length===1?'on '+fmtFull(caps[0]):'between '+fmtFull(caps[0])+' and '+fmtFull(caps[caps.length-1])} and do not update by themselves. `:''}${unv?`${unv} records come only from your written brief and are unverified. `:''}Open a record to correct it; your edits are kept when the data is refreshed.</div>
-  ${list.length?`<div class="tbl-wrap"><table><thead><tr><th>Video</th><th>Platform</th><th>Topic</th><th class="r">Views</th><th class="r">Likes</th><th>Length</th><th>Published</th><th>Source · captured</th><th></th></tr></thead><tbody>${list.map(v=>`<tr>
+  return `<div class="grid"><div class="note"><b>${vs.length} records, ${withV} with a view count.</b> ${caps.length?`Numbers were captured ${caps.length===1?'on '+fmtFull(caps[0]):'between '+fmtFull(caps[0])+' and '+fmtFull(caps[caps.length-1])} ${S.data.meta.refresh?'. '+esc(refreshLine())+'. ':' and do not update by themselves. '}`:''}${unv?`${unv} records come only from your written brief and are unverified. `:''}Open a record to correct it; your edits are kept when the data is refreshed.</div>
+  ${list.length?`<div class="tbl-wrap"><table><thead><tr><th>Video</th><th>Platform</th><th>Topic</th><th class="r">Views</th><th class="r">${B?'Since '+fmtShort(B.id):'Change'}</th><th class="r">Likes</th><th>Length</th><th>Published</th><th>Source · captured</th><th></th></tr></thead><tbody>${list.map(v=>`<tr>
    <td class="t"><button class="linkish" data-a="edit-video" data-id="${esc(v.id)}">${esc(v.label||v.title)}</button>${v.title&&v.title!==v.label?`<div class="meta">${esc(v.title)}</div>`:''}${!v.title?'<div class="meta blank">Visible title not recorded</div>':''}${v.url?`<div class="meta"><a href="${esc(v.url)}" target="_blank" rel="noopener">Open on ${esc(v.platform||'platform')}</a></div>`:''}</td>
    <td>${esc(v.platform)||'<span class="blank">blank</span>'}${v.format?`<div class="meta">${esc(v.format)}</div>`:''}</td><td>${topicChip(v.topic)||'<span class="blank">unsorted</span>'}</td>
-   <td class="r num">${v.views!=null?nf(v.views):'<span class="blank">blank</span>'}</td><td class="r num">${v.likes!=null?nf(v.likes):'<span class="blank">blank</span>'}</td><td class="num">${esc(v.duration)||'<span class="blank">blank</span>'}</td>
+   <td class="r num">${v.views!=null?nf(v.views):'<span class="blank">blank</span>'}</td><td class="r num">${(g=>g==null?'<span class="blank">n/a</span>':g>0?`<span class="up">${signed(g)}</span>`:signed(g))(gain(v.id))}</td><td class="r num">${v.likes!=null?nf(v.likes):'<span class="blank">blank</span>'}</td><td class="num">${esc(v.duration)||'<span class="blank">blank</span>'}</td>
    <td class="num">${esc(whenText(v))||'<span class="blank">not shown</span>'}</td>
    <td><span class="tag ${v.source==='Brief (unverified)'?'verify':v.source==='Manual entry'?'':'ok'}">${esc(v.source||'No source')}</span>${v.capturedAt?`<div class="meta num">${fmtFull(v.capturedAt)}</div>`:''}</td>
    <td><button class="btn sm" data-a="new-clip" data-kind="video" data-id="${esc(v.id)}">New clip</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No video matches these filters.</div>`}</div>`; }};
@@ -609,7 +624,7 @@ const DEF_HYP=['Videos built around one named player may spread through that pla
 const DEF_EXP=['Record each new video’s views at 7 and 30 days so videos are compared at the same age.','Change one thing per experiment and write the result in the video’s notes.','Cut three Shorts from one long video and note the long video’s views before and 14 days after.'];
 V.analysis={title:'Analysis',sub:'What your numbers say. Facts first, guesses clearly marked.',
  tools(){return `<span class="seg" role="group" aria-label="Platform">${SEGS.map(([k,l])=>`<button data-a="seg" data-v="${k}" aria-pressed="${S.ui.seg===k}">${l}</button>`).join('')}</span>`;},
- body(){ const seg=SEGS.find(x=>x[0]===S.ui.seg)||SEGS[0], vs=all('videos').filter(seg[3]), wv=vs.filter(v=>v.views!=null).sort((a,b)=>b.views-a.views);
+ body(){ const seg=SEGS.find(x=>x[0]===S.ui.seg)||SEGS[0], vs=vids().filter(seg[3]), wv=vs.filter(v=>v.views!=null).sort((a,b)=>b.views-a.views);
   const rate=v=>{const m=ageMonths(v);return m==null?null:v.views/Math.max(m,1);};
   const cats=[...TOPICS,''].map(t=>{const rec=vs.filter(v=>(v.topic||'')===t), w=rec.filter(v=>v.views!=null), rates=w.map(rate).filter(x=>x!=null);
     return {t:t||'Unsorted',n:rec.length,nv:w.length,med:median(w.map(v=>v.views)),rmed:median(rates),nr:rates.length};}).filter(c=>c.n);
@@ -625,12 +640,12 @@ V.analysis={title:'Analysis',sub:'What your numbers say. Facts first, guesses cl
   const chans=['youtube','tiktok','instagram'].map(id=>S.data.channels[id]).filter(Boolean), ch=S.data.channels[seg[2]], note=S.data.notes.analysis;
   const shown=S.ui.rankAll?wv:wv.slice(0,12), li=a=>a.map(o=>`<li>${esc(o)}</li>`).join('');
   return `<div class="grid">
-  ${chans.length?`<div class="grid c3">${chans.map(c=>`<section class="panel chan"><h2>${esc(c.name)}<small>${esc(c.handle||'')}</small></h2>${c.display&&c.display!==c.handle?`<p class="meta">Channel name shown: ${esc(c.display)}</p>`:''}
-    <div class="stats">${(c.stats||[]).map(([l,v])=>`<div class="stat"><b class="num">${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
-    <p class="meta">${esc(c.source||'')}${c.capturedAt?' · captured '+fmtFull(c.capturedAt):''}${c.url?` · <a href="${esc(c.url)}" target="_blank" rel="noopener">Open</a>`:''}</p></section>`).join('')}</div>`:''}
+  ${chans.length?`<div class="grid c3">${chans.map(c=>{const cs=chanStats(c);return `<section class="panel chan"><h2>${esc(c.name)}<small>${esc(c.handle||'')}</small></h2>${c.display&&c.display!==c.handle?`<p class="meta">Channel name shown: ${esc(c.display)}</p>`:''}
+    <div class="stats">${cs.stats.map(([l,v])=>`<div class="stat"><b class="num">${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>${cs.delta!=null?`<p class="meta"><span class="${cs.delta>0?'up':''}">${signed(cs.delta)}</span> ${esc((cs.stats[0][0]||'').toLowerCase())} since ${fmtShort(cs.since)}</p>`:''}
+    <p class="meta">${esc(c.source||'')}${cs.date?' · captured '+fmtFull(cs.date):''}${c.url?` · <a href="${esc(c.url)}" target="_blank" rel="noopener">Open</a>`:''}</p></section>`;}).join('')}</div>`:''}
   <div class="note"><b>What this covers.</b> ${ch&&ch.coverage?esc(ch.coverage)+' ':''}Click-through rate, retention, watch time and the footage itself are not visible from public pages; for those, open YouTube Studio or the TikTok and Instagram insights. Topics were assigned from titles and captions only.</div>
    <section class="panel"><h2>${esc(seg[1])} ranked by views <small>${wv.length} with data</small></h2>
-    ${wv.length?`<div class="tbl-wrap" style="box-shadow:none"><table style="min-width:640px"><thead><tr><th>#</th><th>Video</th><th>Topic</th><th class="r">Views</th><th>Published</th><th class="r">≈ per month</th></tr></thead><tbody>${shown.map((v,i)=>{const r=rate(v);return `<tr><td class="num">${i+1}</td><td class="t"><button class="linkish" data-a="edit-video" data-id="${esc(v.id)}">${esc((v.label||v.title).slice(0,80))}</button></td><td>${topicChip(v.topic)||'<span class="blank">unsorted</span>'}</td><td class="r num">${nf(v.views)}</td><td class="num">${esc(whenText(v))||'<span class="blank">not shown</span>'}</td><td class="r num">${r==null?'<span class="blank">n/a</span>':nf(r)}</td></tr>`;}).join('')}</tbody></table></div>
+    ${wv.length?`<div class="tbl-wrap" style="box-shadow:none"><table style="min-width:640px"><thead><tr><th>#</th><th>Video</th><th>Topic</th><th class="r">Views</th><th class="r">${baseSnap()?'Since '+fmtShort(baseSnap().id):'Change'}</th><th>Published</th><th class="r">≈ per month</th></tr></thead><tbody>${shown.map((v,i)=>{const r=rate(v);return `<tr><td class="num">${i+1}</td><td class="t"><button class="linkish" data-a="edit-video" data-id="${esc(v.id)}">${esc((v.label||v.title).slice(0,80))}</button></td><td>${topicChip(v.topic)||'<span class="blank">unsorted</span>'}</td><td class="r num">${nf(v.views)}</td><td class="r num">${(g=>g==null?'<span class="blank">n/a</span>':g>0?`<span class="up">${signed(g)}</span>`:signed(g))(gain(v.id))}</td><td class="num">${esc(whenText(v))||'<span class="blank">not shown</span>'}</td><td class="r num">${r==null?'<span class="blank">n/a</span>':nf(r)}</td></tr>`;}).join('')}</tbody></table></div>
     ${wv.length>12?`<div><button class="btn sm" data-a="rank-all">${S.ui.rankAll?'Show top 12':'Show all '+wv.length}</button></div>`:''}`
     :`<div class="empty">No view counts recorded here yet.<button class="btn" data-a="go" data-r="archive">Open the archive</button></div>`}</section>
    <div class="grid c2">
@@ -705,7 +720,7 @@ V.backup={title:'Data & backup',sub:'Where your data lives, how to back it up, a
    <section class="panel"><h2>Storage</h2>${S.mode==='sync'?`<p><span class="tag ok">Synchronized</span></p><p>Your data is saved in this page’s own database on Claude, tied to your account. Open this page on your desktop, iPad or phone while signed in and you see the same data; changes appear on other open devices within moments. It is not stored in your browser, so clearing browser data does not remove it. The page is private unless you share it; people you give contributor access could edit the same data.</p>`
     :S.mode==='local'?`<p><span class="tag verify">This browser only</span></p><p>The synchronized store is not available in this view, so data is saved in this browser’s local storage on this device. It does not appear on your other devices and is lost if you clear site data. Export a backup regularly.</p>`:`<p>Connecting…</p>`}
     <p class="meta">Currently stored: ${n}. Filters and the board/list choice are remembered per browser.</p></section>
-   <section class="panel"><h2>What this app does not do</h2><ul><li>No live analytics. Channel numbers were read once from your public pages by Claude and are labelled with their capture date. They do not refresh by themselves: ask Claude to refresh them, or edit a record by hand.</li><li>No publishing or scheduling to any platform. Dates here are your plan.</li><li>No automatic translation. German, Luxembourgish, French and English are tags; you write each version.</li><li>No connection to CapCut or Canva. Shotlists, subtitle checklists and thumbnail concepts are notes for your own editing.</li></ul></section>
+   <section class="panel"><h2>What this app does not do</h2><ul><li>No live analytics. A scheduled Claude task reads the public numbers on your three channels and saves one snapshot per run; the app shows the latest snapshot and the change since an earlier one. ${esc(refreshLine()||'No automatic refresh has run yet.')} Private figures such as retention and click-through rate are not included.</li><li>No publishing or scheduling to any platform. Dates here are your plan.</li><li>No automatic translation. German, Luxembourgish, French and English are tags; you write each version.</li><li>No connection to CapCut or Canva. Shotlists, subtitle checklists and thumbnail concepts are notes for your own editing.</li></ul></section>
    <section class="panel"><h2>Password</h2><p>This page opens behind a password on each new visit. Use Lock in the sidebar to lock it again.</p><p class="meta">The password is a screen lock built into the page. What actually keeps your data private is that the page and its database belong to your Claude account: nobody can open the link unless you share it. Treat the password as a convenience, not as encryption.</p><div><button class="btn" data-a="lock">Lock now</button></div></section>
    <section class="panel"><h2>Export backup</h2><p class="meta">One JSON file with every project, archive record, clip and edited template.</p>
     <div class="tools">${S.dl?'<button class="btn pri" data-a="export-file">Save backup file</button>':''}<button class="btn${S.dl?'':' pri'}" data-a="export-copy">Copy backup JSON</button><button class="btn" data-a="export-show">Show JSON</button></div>

@@ -3299,5 +3299,483 @@
     "Refresh these numbers once a month (ask Claude, or edit the archive by hand) so videos are compared at the same age."
    ]
   }
+ ],
+ "snapshots": [
+  {
+   "id": "2026-11-13",
+   "channels": {
+    "youtube": {
+     "Subscribers": "165",
+     "Uploads": "65"
+    },
+    "tiktok": {
+     "Followers": "2,053",
+     "Likes": "81,409",
+     "Videos": "377"
+    },
+    "instagram": {
+     "Followers": "717",
+     "Following": "2,777"
+    }
+   },
+   "videos": {
+    "athens": [
+     79,
+     null,
+     "1 month ago"
+    ],
+    "spain": [
+     370,
+     null,
+     "2 months ago"
+    ],
+    "ikea-with-lenny": [
+     68,
+     null,
+     "3 months ago"
+    ],
+    "yt-5yaTKfNGiJg": [
+     81,
+     null,
+     "3 months ago"
+    ],
+    "trade-up-1": [
+     55,
+     null,
+     "3 months ago"
+    ],
+    "community-runs": [
+     125,
+     null,
+     "5 months ago"
+    ],
+    "yt-I2pVB66G0lo": [
+     127,
+     null,
+     "5 months ago"
+    ],
+    "loris-muay-thai": [
+     74,
+     null,
+     "5 months ago"
+    ],
+    "dejan-ngemba": [
+     334,
+     null,
+     "6 months ago"
+    ],
+    "hostert-kaerjeng-cup-final": [
+     833,
+     null,
+     "6 months ago"
+    ],
+    "tiago-costa": [
+     289,
+     null,
+     "7 months ago"
+    ],
+    "tiago-rodrigues": [
+     509,
+     null,
+     "8 months ago"
+    ],
+    "tim-flick": [
+     409,
+     null,
+     "8 months ago"
+    ],
+    "malta-lux-u17": [
+     112,
+     null,
+     "8 months ago"
+    ],
+    "bowling-and-darts": [
+     112,
+     null,
+     "8 months ago"
+    ],
+    "table-tennis-championships": [
+     204,
+     null,
+     "8 months ago"
+    ],
+    "lux-turkey-u18-game-2": [
+     221,
+     null,
+     "8 months ago"
+    ],
+    "lux-turkey-u18-game-1": [
+     230,
+     null,
+     "9 months ago"
+    ],
+    "yt-ghtbKxXcZxI": [
+     207,
+     null,
+     "9 months ago"
+    ],
+    "yt-jEntEpilV0w": [
+     101,
+     null,
+     "9 months ago"
+    ],
+    "rome": [
+     239,
+     null,
+     "10 months ago"
+    ],
+    "yt-tcI9CDx2XZQ": [
+     88,
+     null,
+     "10 months ago"
+    ],
+    "youngluxballers": [
+     532,
+     null,
+     "10 months ago"
+    ],
+    "yt-jXv9TxCEpXk": [
+     249,
+     null,
+     "10 months ago"
+    ],
+    "yt-aSFlyZ96QAs": [
+     110,
+     null,
+     "10 months ago"
+    ],
+    "yt-e0gr7fAJ3nk": [
+     198,
+     null,
+     "10 months ago"
+    ],
+    "yt-_u1rAj9WBys": [
+     179,
+     null,
+     "10 months ago"
+    ],
+    "yt-y8TvFKvuq7o": [
+     289,
+     null,
+     "10 months ago"
+    ],
+    "yt-CqKNDTqwnhU": [
+     88,
+     null
+    ],
+    "yt-0f-LFIK7yvM": [
+     1400,
+     null
+    ],
+    "yt-_okcGWjT3E8": [
+     255,
+     null
+    ],
+    "yt-_VB31z9h5AM": [
+     387,
+     null
+    ],
+    "yt-Sjj6CyJNeYM": [
+     787,
+     null
+    ],
+    "yt-bT-tS6QpdXU": [
+     725,
+     null
+    ],
+    "yt-OjNUqQPJ9Bc": [
+     2600,
+     null
+    ],
+    "yt-IGblsqthgSc": [
+     1800,
+     null
+    ],
+    "yt-xhwf8kCquZw": [
+     1400,
+     null
+    ],
+    "yt-Lli_0O1DjNk": [
+     24,
+     null
+    ],
+    "yt-yCEkCeW6qIs": [
+     123,
+     null
+    ],
+    "yt-DoXCpTT6Qn0": [
+     593,
+     null
+    ],
+    "yt-0ZhSO4o2Cng": [
+     739,
+     null
+    ],
+    "yt-N8JXYR1Ur6c": [
+     188,
+     null
+    ],
+    "yt-5zBRHBa04Jw": [
+     1100,
+     null
+    ],
+    "yt-cSvy2Vkip3A": [
+     1500,
+     null
+    ],
+    "yt-Y1VfeqtOwCk": [
+     27,
+     null
+    ],
+    "yt-Cy6aczcYQYo": [
+     1600,
+     null
+    ],
+    "yt-kBpyXpvRDW8": [
+     1900,
+     null
+    ],
+    "yt-luNban7P0fg": [
+     649,
+     null
+    ],
+    "yt-tiYS9yto3fs": [
+     395,
+     null
+    ],
+    "yt-DRYnJqZomsY": [
+     1300,
+     null
+    ],
+    "yt-EQ7Xb3yFBxQ": [
+     735,
+     null
+    ],
+    "yt-4D0g0A7TSRg": [
+     1300,
+     null
+    ],
+    "yt-dmwqGolFKN8": [
+     173,
+     null
+    ],
+    "yt-4-Bd6uOZE9U": [
+     1600,
+     null
+    ],
+    "yt-0xWeooMqGqQ": [
+     1000,
+     null
+    ],
+    "yt-aUoRZsceF6c": [
+     1200,
+     null
+    ],
+    "yt-HsvluDiu3_E": [
+     958,
+     null
+    ],
+    "yt-ZpGbSXjrOhk": [
+     1400,
+     null
+    ],
+    "yt-X9k0KktdEoU": [
+     745,
+     null
+    ],
+    "yt-RuicxxwzWiA": [
+     649,
+     null
+    ],
+    "yt-PXbXIFyA3vs": [
+     191,
+     null
+    ],
+    "yt-YjOpeFJJQh8": [
+     723,
+     null
+    ],
+    "yt-IXfiN5SO02U": [
+     737,
+     null
+    ],
+    "yt-X9vRRke4px0": [
+     93,
+     null
+    ],
+    "yt-YrpFPl2Nap4": [
+     1000,
+     null
+    ],
+    "ig-DXb-4AmjFDm": [
+     1984,
+     70
+    ],
+    "ig-Dfcnhn8jNFX": [
+     null,
+     130
+    ],
+    "ig-DeUUeEgMdc2": [
+     1421,
+     37
+    ],
+    "ig-Dc_arVDDFD1": [
+     null,
+     135
+    ],
+    "ig-Dc_JbecsgsE": [
+     2040,
+     48
+    ],
+    "ig-Dc_I59hsjk-": [
+     2164,
+     72
+    ],
+    "ig-DcrBMEwsEGH": [
+     1589,
+     31
+    ],
+    "ig-DcbBhOTMuae": [
+     2808,
+     69
+    ],
+    "ig-DZYOxx6DFtK": [
+     null,
+     119
+    ],
+    "ig-DZVlmu_sgM6": [
+     3575,
+     128
+    ],
+    "ig-DY4WpS8sEik": [
+     4152,
+     null
+    ],
+    "ig-DYhFZkcMTyd": [
+     2257,
+     70
+    ],
+    "tt-7237361953889389851": [
+     9725,
+     928
+    ],
+    "tt-7284121327840054560": [
+     17191,
+     1599
+    ],
+    "tt-7605617462654094624": [
+     37623,
+     1675
+    ],
+    "tt-7627923452350991649": [
+     30116,
+     1214
+    ],
+    "tt-7634944987448233248": [
+     3696,
+     174
+    ],
+    "tt-7635692813954354464": [
+     175126,
+     1197
+    ],
+    "tt-7635750865478946080": [
+     119983,
+     13628
+    ],
+    "tt-7640579618625326369": [
+     6952,
+     357
+    ],
+    "tt-7646446312690421025": [
+     17848,
+     730
+    ],
+    "tt-7651146959486553376": [
+     14551,
+     741
+    ],
+    "tt-7651163063206317345": [
+     15854,
+     1076
+    ],
+    "tt-7664942222151929121": [
+     14674,
+     826
+    ],
+    "tt-7691195434898918688": [
+     4656,
+     312
+    ],
+    "tt-7695050446934691105": [
+     948,
+     61
+    ],
+    "tt-7695498429782347041": [
+     1271,
+     63
+    ],
+    "tt-7696256233711357217": [
+     1928,
+     88
+    ],
+    "tt-7696649234824596768": [
+     1124,
+     77
+    ],
+    "tt-7696837939052956960": [
+     1328,
+     63
+    ],
+    "tt-7697657201959243040": [
+     2443,
+     72
+    ],
+    "tt-7698106849089899808": [
+     612,
+     32
+    ],
+    "tt-7698493071255719201": [
+     873,
+     45
+    ],
+    "tt-7699245829147692320": [
+     1348,
+     63
+    ],
+    "tt-7700166885622697249": [
+     1704,
+     127
+    ],
+    "tt-7700620583733595424": [
+     2643,
+     165
+    ],
+    "tt-7701464424963460384": [
+     1211,
+     74
+    ],
+    "tt-7703980326644698401": [
+     2617,
+     126
+    ],
+    "tt-7703982017603505440": [
+     1942,
+     80
+    ],
+    "tt-7705577645525798176": [
+     804,
+     55
+    ],
+    "tt-7705925143675112737": [
+     1162,
+     75
+    ],
+    "tt-7706295116197137696": [
+     368,
+     25
+    ]
+   }
+  }
  ]
 }

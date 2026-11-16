@@ -187,13 +187,15 @@ const clips = [
   C('clip-loris-walkout', 'loris-muay-thai', 'Walk-out and first exchange', 'Look for the walk to the ring and the first few seconds of the fight, if you filmed them.', 'His first seconds in the ring.', 'Canva cover: Loris at the ring with the event name.'),
 ];
 
-const seed = { app: 'touchline-studio', version: 1, exportedAt: CAPTURED, projects, videos, clips, templates: [], channels, notes: [analysis] };
+const snapshot = { id: CAPTURED, channels: Object.fromEntries(channels.map((c) => [c.id, Object.fromEntries(c.stats)])),
+  videos: Object.fromEntries(videos.map((v) => [v.id, v.ageText ? [v.views, v.likes, v.ageText] : [v.views, v.likes]])) };
+const seed = { app: 'touchline-studio', version: 1, exportedAt: CAPTURED, projects, videos, clips, templates: [], channels, notes: [analysis], snapshots: [snapshot] };
 writeFileSync(join(here, '..', 'seed.json'), JSON.stringify(seed, null, 1));
 
 const out = process.argv[2];
 if (out) {
   const writes = [];
-  for (const coll of ['projects', 'videos', 'clips', 'channels', 'notes']) {
+  for (const coll of ['projects', 'videos', 'clips', 'channels', 'notes', 'snapshots']) {
     mkdirSync(join(out, coll), { recursive: true });
     for (const r of seed[coll]) {
       const f = join(out, coll, r.id + '.json');
